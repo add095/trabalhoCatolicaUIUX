@@ -25,7 +25,7 @@ const API_URL = "https://api-production-7f711ce6.up.railway.app";
 // as tarefas de vocês das tarefas dos outros grupos.
 // Escolham um nome que nenhum outro grupo vai usar.
 // Exemplo: const NOME_DO_GRUPO = "Grupo 3 - Ana, João e Bia";
-const NOME_DO_GRUPO = "";
+const NOME_DO_GRUPO = "Emanuel, Samuel e Juan";
 
 
 // =====================================================================
@@ -38,16 +38,8 @@ const NOME_DO_GRUPO = "";
 // Esta função roda sozinha quando a página abre.
 // ---------------------------------------------------------------------
 async function carregarLista() {
-  // Passo 1: busque as tarefas na API e guarde em uma variável.
-  //          Escreva a linha abaixo (sem as barras):
-  //
-  //          const tarefas = await buscarTarefas();
-
-  // Passo 2: desenhe as tarefas na tela.
-  //          Escreva a linha abaixo (sem as barras):
-  //
-  //          desenharTarefas(tarefas);
-
+  const tarefas = await buscarTarefas();
+  desenharTarefas(tarefas);
 }
 
 // ---------------------------------------------------------------------
@@ -55,20 +47,14 @@ async function carregarLista() {
 // Esta função roda quando alguém clica no botão "Adicionar".
 // ---------------------------------------------------------------------
 async function adicionarTarefa() {
-  // Passo 1: use a peça lerTitulo() e guarde o resultado
-  //          em uma variável chamada titulo.
+  const titulo = lerTitulo();
+  const prioridade = lerPrioridade();
 
-  // Passo 2: use a peça lerPrioridade() e guarde o resultado
-  //          em uma variável chamada prioridade.
+  const tarefa = await criarTarefa(titulo, prioridade);
+  if (!tarefa) return;
 
-  // Passo 3: use a peça criarTarefa(titulo, prioridade).
-  //          Não esqueça do await na frente!
-
-  // Passo 4: use a peça limparFormulario().
-
-  // Passo 5: chame carregarLista() para a tela atualizar.
-  //          Não esqueça do await na frente!
-
+  limparFormulario();
+  await carregarLista();
 }
 
 // ---------------------------------------------------------------------
@@ -77,11 +63,8 @@ async function adicionarTarefa() {
 // O "id" é o número da tarefa que foi clicada.
 // ---------------------------------------------------------------------
 async function concluirTarefa(id) {
-  // Passo 1: use a peça mudarStatus(id, "concluida").
-  //          Não esqueça do await na frente!
-
-  // Passo 2: chame carregarLista() para a tela atualizar.
-
+  await mudarStatus(id, "concluida");
+  await carregarLista();
 }
 
 // ---------------------------------------------------------------------
@@ -90,11 +73,8 @@ async function concluirTarefa(id) {
 // O "id" é o número da tarefa que foi clicada.
 // ---------------------------------------------------------------------
 async function removerTarefa(id) {
-  // Passo 1: use a peça apagarTarefa(id).
-  //          Não esqueça do await na frente!
-
-  // Passo 2: chame carregarLista() para a tela atualizar.
-
+  await apagarTarefa(id);
+  await carregarLista();
 }
 
 

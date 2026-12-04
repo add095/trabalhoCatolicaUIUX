@@ -1,186 +1,195 @@
-/* =====================================================================
-   MISSÃO 6 (CSS): ESTILIZEM A PÁGINA
+/* Estilo básico da lista de tarefas */
+* {
+  box-sizing: border-box;
+}
 
-   A estrutura (HTML) já está pronta e as classes já estão no lugar.
-   Aqui embaixo cada classe tem um bloco vazio esperando por vocês.
-
-   Como preencher: escrevam as propriedades ENTRE as chaves { }.
-   Cada linha tem o formato   propriedade: valor;
-
-   Exemplo:
-
-     .cartao {
-       background: white;
-       padding: 24px;
-     }
-
-   As dicas em cada bloco são só sugestões. O visual é do grupo!
-   A "colinha" de propriedades está no arquivo TRABALHO.md.
-   ===================================================================== */
-
-
-/* ---------------------------------------------------------------------
-   A PÁGINA
-   --------------------------------------------------------------------- */
-
-/* A página inteira (o fundo atrás de tudo).
-   Dicas: background, color, font-family, margin, padding */
 body {
-
+  margin: 0;
+  padding: 32px 16px;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* A caixa central, onde fica a lista inteira.
-   Dicas: background, max-width, margin (use "0 auto" para centralizar),
-          padding, border-radius, box-shadow */
 .cartao {
-
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
 }
 
-/* O título grande da página.
-   Dicas: color, font-size, text-align, margin */
 .titulo-pagina {
-
+  margin: 0 0 8px;
+  color: #0f172a;
+  text-align: center;
 }
 
-/* A frase "Lista de: nome do grupo", embaixo do título.
-   Dicas: color, font-size, margin */
 .dono {
-
+  margin: 0 0 24px;
+  color: #64748b;
+  text-align: center;
 }
 
-/* O rodapé com o nome dos integrantes.
-   Dicas: color, font-size, text-align, margin-top */
 .rodape {
-
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
 }
 
-
-/* ---------------------------------------------------------------------
-   O FORMULÁRIO
-   --------------------------------------------------------------------- */
-
-/* A linha que junta o campo de texto, a prioridade e o botão.
-   Dicas: display (use "flex" para ficarem lado a lado), gap */
 .formulario {
-
+  display: flex;
+  gap: 10px;
 }
 
-/* O campo de texto e a caixa de prioridade.
-   Dicas: padding, border, border-radius, font-size */
 .campo {
-
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 16px;
 }
 
-/* O botão "Adicionar".
-   Dicas: background, color, border, border-radius, padding,
-          font-size, font-weight, cursor (use "pointer") */
-.botao-adicionar {
-
+#campo-titulo {
+  flex: 1;
 }
 
-/* O botão "Adicionar" quando o mouse está em cima.
-   Dicas: background, opacity */
-.botao-adicionar:hover {
-
-}
-
-
-/* ---------------------------------------------------------------------
-   AVISOS E CONTADOR
-   --------------------------------------------------------------------- */
-
-/* A caixa de avisos e mensagens de erro.
-   Dicas: background, color, padding, border-radius, margin-top */
-.aviso {
-
-}
-
-/* O contador de tarefas (só aparece se o grupo fizer o desafio opcional).
-   Dicas: font-size, font-weight, margin-top */
-.contador {
-
-}
-
-
-/* ---------------------------------------------------------------------
-   A LISTA DE TAREFAS
-   --------------------------------------------------------------------- */
-
-/* A lista inteira (o <ul>).
-   Dicas: list-style (use "none" para tirar as bolinhas), padding, margin */
-.lista {
-
-}
-
-/* Cada tarefa da lista (cada <li>).
-   Dicas: display (use "flex" para ficar tudo na mesma linha), gap,
-          align-items (use "center"), padding, margin-bottom,
-          border, border-radius, background */
-.tarefa {
-
-}
-
-/* O texto da tarefa.
-   Dicas: flex (use "1" para o texto ocupar o espaço que sobrar), font-size */
-.titulo {
-
-}
-
-/* A etiqueta que mostra a prioridade ("Baixa", "Média" ou "Alta").
-   Dicas: background, padding, border-radius, font-size */
-.etiqueta {
-
-}
-
-/* Tarefa de prioridade BAIXA.
-   Dica: border-left (exemplo: 6px solid green) */
-.prioridade-baixa {
-
-}
-
-/* Tarefa de prioridade MÉDIA.
-   Dica: border-left (exemplo: 6px solid orange) */
-.prioridade-media {
-
-}
-
-/* Tarefa de prioridade ALTA.
-   Dica: border-left (exemplo: 6px solid red) */
-.prioridade-alta {
-
-}
-
-/* Tarefa que já foi concluída.
-   Dicas: opacity (exemplo: 0.5), text-decoration (use "line-through"
-          para riscar o texto) */
-.concluida {
-
-}
-
-/* O botão "Concluir" de cada tarefa.
-   Dicas: background, color, border, border-radius, padding, cursor */
-.botao-concluir {
-
-}
-
-/* O botão "Apagar" de cada tarefa.
-   Dicas: background, color, border, border-radius, padding, cursor */
+.botao-adicionar,
+.botao-concluir,
 .botao-apagar {
-
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
 }
 
-/* A mensagem que aparece quando a lista está vazia.
-   Dicas: color, text-align, padding */
+.botao-adicionar {
+  background: #2563eb;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.botao-adicionar:hover {
+  background: #1d4ed8;
+}
+
+.aviso {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.contador {
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+.lista {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarefa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #94a3b8;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.titulo {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.etiqueta {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+}
+
+.prioridade-baixa {
+  border-left-color: #16a34a;
+}
+
+.prioridade-media {
+  border-left-color: #f59e0b;
+}
+
+.prioridade-alta {
+  border-left-color: #dc2626;
+}
+
+.concluida {
+  opacity: 0.6;
+}
+
+.concluida .titulo {
+  text-decoration: line-through;
+}
+
+.botao-concluir {
+  background: #16a34a;
+}
+
+.botao-concluir:hover {
+  background: #15803d;
+}
+
+.botao-apagar {
+  background: #dc2626;
+}
+
+.botao-apagar:hover {
+  background: #b91c1c;
+}
+
 .vazio {
-
+  padding: 20px;
+  color: #64748b;
+  text-align: center;
 }
 
-
-/* =====================================================================
-   JÁ ESTÁ PRONTO - NÃO APAGUEM
-   Esconde a caixa de aviso e o contador quando eles estão sem texto.
-   ===================================================================== */
 .aviso:empty,
 .contador:empty {
   display: none;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .cartao {
+    padding: 20px 14px;
+  }
+
+  .formulario {
+    flex-wrap: wrap;
+  }
+
+  #campo-titulo {
+    flex-basis: 100%;
+  }
+
+  .tarefa {
+    flex-wrap: wrap;
+  }
+
+  .titulo {
+    flex-basis: 100%;
+  }
 }
